@@ -1,7 +1,7 @@
 
 const supabaseClient = window.supabase.createClient(
-  "YOUR_PROJECT_URL",
-  "YOUR_PUBLISHABLE_KEY"
+  "https://fscsibokkbyrxgezovln.supabase.co/rest/v1/",
+  "sb_publishable_nJPGQG18O6LVEDggENG_ug_PZlYFEnn"
 );
 
 const loginForm = document.getElementById("loginForm");
