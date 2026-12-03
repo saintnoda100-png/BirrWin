@@ -166,6 +166,40 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
   showLogin();
   showToast("You have logged out successfully.");
 });
+document.getElementById("saveProfileButton").addEventListener("click", async () => {
+  const fullName = document.getElementById("editFullName").value.trim();
+  const phone = document.getElementById("editPhone").value.trim();
+  const status = document.getElementById("profileUpdateStatus");
+
+  status.textContent = "Saving profile...";
+
+  const normalizedPhone = phone.replace(/[\s()-]/g, "");
+
+  if (!/^\+?[1-9]\d{7,14}$/.test(normalizedPhone)) {
+    status.textContent = "Enter a valid phone number with country code.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.updateUser({
+    data: {
+      full_name: fullName,
+      phone_number: normalizedPhone
+    }
+  });
+
+  if (error) {
+    status.textContent = error.message;
+    return;
+  }
+
+  status.textContent = "Profile updated successfully!";
+
+  document.getElementById("profileName").textContent =
+    data.user.user_metadata.full_name || "Not provided";
+
+  document.getElementById("profilePhone").textContent = "Not verified";
+  document.getElementById("dashboardPhone").textContent = "Not verified";
+});
 
 document.getElementById("forgotLink").addEventListener("click", async (event) => {
   event.preventDefault();
