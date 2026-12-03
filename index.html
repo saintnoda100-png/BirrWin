@@ -57,6 +57,36 @@
           <button class="submit-btn" type="submit">Sign in <span aria-hidden="true">→</span></button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
+<div id="registerSection" style="display:none;">
+  <h2>Create your Birrwin account</h2>
+  <p>Enter your details to register.</p>
+
+  <form id="registerForm">
+    <label for="regEmail">Email address</label>
+    <div class="input-wrap">
+      <input id="regEmail" type="email" placeholder="Enter your email" required>
+    </div>
+
+    <label for="regPhone">Phone number</label>
+    <div class="input-wrap">
+      <input id="regPhone" type="tel" placeholder="+2519XXXXXXXX" required>
+    </div>
+
+    <label for="regPassword">Create password</label>
+    <div class="input-wrap">
+      <input id="regPassword" type="password" placeholder="Create a password" required minlength="8">
+    </div>
+
+    <button class="submit-btn" type="submit">Create account</button>
+    <p id="registerStatus" class="form-status" role="status"></p>
+  </form>
+
+  <p class="signup">
+    Already registered?
+    <a href="#" id="backToLogin">Sign in</a>
+  </p>
+</div>
+
 
         <div class="separator"><span></span><small>OR CONTINUE WITH</small><span></span></div>
         <button class="alt-login" id="googleDemo" type="button"><span class="google-g">G</span> Google <small>Demo only</small></button>
