@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Birrwin — sports, live action and entertainment. Demo login interface.">
+  <title>Birrwin | Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Birrwin home"><span class="brand-mark">B</span><span>birr<span class="brand-red">win</span></span></a>
+    <nav class="top-links" aria-label="Main navigation">
+      <a href="#sports">Sports</a><a href="#live">Live</a><a href="#promotions">Promotions</a>
+    </nav>
+    <div class="top-actions">
+      <span class="language">EN <span aria-hidden="true">⌄</span></span>
+      <a class="register" href="#register">Register</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="visual-panel" aria-label="Birrwin welcome">
+      <div class="visual-overlay"></div>
+      <div class="visual-content">
+        <div class="eyebrow"><span class="live-dot"></span> THE GAME IS ON</div>
+        <h1>Make every<br><em>moment</em> count.</h1>
+        <p>Step into the action. Follow the games, explore the markets and enjoy the experience.</p>
+        <div class="visual-foot"><span class="ball-icon">⚽</span><span>SPORTS · LIVE · ENTERTAINMENT</span></div>
+      </div>
+      <div class="stadium-lines"></div>
+    </section>
+
+    <section class="login-panel">
+      <div class="mobile-brand brand"><span class="brand-mark">B</span><span>birr<span class="brand-red">win</span></span></div>
+      <div class="form-wrap">
+        <div class="form-heading">
+          <div class="eyebrow muted">WELCOME BACK</div>
+          <h2>Sign in to Birrwin</h2>
+          <p>Enter your details to continue.</p>
+        </div>
+
+        <div class="demo-note"><span class="info-icon">i</span><span><strong>Demo interface</strong> — this prototype does not connect to a real account or collect credentials. Use any sample details.</span></div>
+
+        <form id="loginForm" novalidate>
+          <label for="username">Email, username or phone</label>
+          <div class="input-wrap"><span class="field-icon">◉</span><input id="username" name="username" type="text" placeholder="Enter email, username or phone" autocomplete="username" required></div>
+
+          <div class="label-row"><label for="password">Password</label><a href="#forgot" id="forgotLink">Forgot password?</a></div>
+          <div class="input-wrap"><span class="field-icon">▣</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="show-password" type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+
+          <div class="form-options"><label class="remember"><input type="checkbox" id="remember"> <span>Remember me</span></label><span class="secure"><span>●</span> Secure demo</span></div>
+          <button class="submit-btn" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="separator"><span></span><small>OR CONTINUE WITH</small><span></span></div>
+        <button class="alt-login" id="googleDemo" type="button"><span class="google-g">G</span> Google <small>Demo only</small></button>
+        <p class="signup">New to Birrwin? <a href="#register" id="registerLink">Create an account</a></p>
+      </div>
+      <footer class="login-footer"><span>© <span id="year"></span> Birrwin</span><span><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#help">Help</a></span></footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
