@@ -1,56 +1,145 @@
 
-const SUPABASE_URL = "https://fscsibokkbyrxgezovln.supabase.co/rest/v1/";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nJPGQG18O6LVEDggENG_ug_PZlYFEnn";
-
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
+  "YOUR_PROJECT_URL",
+  "YOUR_PUBLISHABLE_KEY"
 );
-const form = document.getElementById("loginForm");
-const statusText = document.getElementById("formStatus");
+
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const registerSection = document.getElementById("registerSection");
+const loginStatus = document.getElementById("formStatus");
+const registerStatus = document.getElementById("registerStatus");
 const password = document.getElementById("password");
 const toggle = document.getElementById("togglePassword");
-const toast = document.getElementById("toast");
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+document.querySelector(".demo-note").style.display = "none";
+document.querySelector(".secure").textContent = "Secure sign-in";
+
 function showToast(message) {
+  const toast = document.getElementById("toast");
   toast.textContent = message;
   toast.classList.add("show");
   window.setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+function showRegistration() {
+  loginForm.style.display = "none";
+  document.getElementById("registerSection").style.display = "block";
+  document.querySelector(".form-heading h2").textContent = "Create your account";
+  document.querySelector(".form-heading p").textContent = "Join Birrwin today.";
+}
+
+function showLogin() {
+  loginForm.style.display = "block";
+  registerSection.style.display = "none";
+  document.querySelector(".form-heading h2").textContent = "Sign in to Birrwin";
+  document.querySelector(".form-heading p").textContent = "Enter your details to continue.";
+}
+
+document.getElementById("registerLink").addEventListener("click", (event) => {
+  event.preventDefault();
+  showRegistration();
+});
+
+document.querySelector(".register").addEventListener("click", (event) => {
+  event.preventDefault();
+  showRegistration();
+});
+
+document.getElementById("backToLogin").addEventListener("click", (event) => {
+  event.preventDefault();
+  showLogin();
+});
+
 toggle.addEventListener("click", () => {
   const visible = password.type === "password";
   password.type = visible ? "text" : "password";
   toggle.textContent = visible ? "Hide" : "Show";
-  toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
 });
 
-form.addEventListener("submit", (event) => {
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const username = document.getElementById("username").value.trim();
+
+  loginStatus.textContent = "Signing in...";
+
+  const email = document.getElementById("username").value.trim();
   const pass = password.value;
-  if (!username || !pass) {
-    statusText.textContent = "Enter sample details in both fields to preview the demo.";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password: pass
+  });
+
+  if (error) {
+    loginStatus.textContent = error.message;
     return;
   }
-  // Intentionally no network request, credential storage, or real authentication.
-  statusText.textContent = "Demo sign-in complete. No credentials were sent or saved.";
-  showToast("Welcome to the Birrwin demo!");
-  form.reset();
-  password.type = "password";
-  toggle.textContent = "Show";
+
+  loginStatus.textContent = "Welcome back!";
+  showToast("You are signed in to Birrwin.");
+  console.log("Signed-in user:", data.user.id);
 });
 
-document.getElementById("forgotLink").addEventListener("click", (event) => {
+registerForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  showToast("Password recovery will be added when a secure account backend is configured.");
+
+  registerStatus.textContent = "Creating your account...";
+
+  const email = document.getElementById("regEmail").value.trim();
+  const phone = document.getElementById("regPhone").value.trim();
+  const pass = document.getElementById("regPassword").value;
+
+  const normalizedPhone = phone.replace(/[\s()-]/g, "");
+
+  if (!/^\+?[1-9]\d{7,14}$/.test(normalizedPhone)) {
+    registerStatus.textContent = "Enter a valid phone number with country code, such as +2519XXXXXXXX.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password: pass,
+    options: {
+      data: {
+        phone_number: normalizedPhone
+      },
+      emailRedirectTo: window.location.origin
+    }
+  });
+
+  if (error) {
+    registerStatus.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    registerStatus.textContent = "Account created successfully!";
+  } else {
+    registerStatus.textContent = "Account created. Please check your email for a confirmation link.";
+  }
+
+  registerForm.reset();
 });
-document.getElementById("registerLink").addEventListener("click", (event) => {
+
+document.getElementById("forgotLink").addEventListener("click", async (event) => {
   event.preventDefault();
-  showToast("Registration is not enabled in this front-end demo.");
+
+  const email = document.getElementById("username").value.trim();
+
+  if (!email) {
+    loginStatus.textContent = "Enter your email address first.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+
+  loginStatus.textContent = error
+    ? error.message
+    : "Check your email for the password recovery link.";
 });
-document.getElementById("googleDemo").addEventListener("click", () => {
-  showToast("Social sign-in is a visual demo and is not connected.");
-});
+
+document.getElementById("googleDemo").style.display = "none";
