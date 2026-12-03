@@ -24,6 +24,23 @@ function showToast(message) {
   window.setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+function showDashboard(user) {
+  document.querySelector(".form-wrap").style.display = "none";
+  document.getElementById("dashboardSection").style.display = "block";
+
+  document.getElementById("dashboardEmail").textContent =
+    user.email || "Not available";
+
+  document.getElementById("dashboardPhone").textContent =
+    user.phone_confirmed_at
+      ? user.phone || "Verified"
+      : "Not verified";
+
+  document.getElementById("dashboardStatus").textContent =
+    user.email_confirmed_at ? "Email confirmed" : "Email not confirmed";
+
+  showToast("Welcome to your Birrwin dashboard!");
+}
 function showRegistration() {
   loginForm.style.display = "none";
   document.getElementById("registerSection").style.display = "block";
@@ -77,9 +94,7 @@ loginForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  loginStatus.textContent = "Welcome back!";
-  showToast("You are signed in to Birrwin.");
-  console.log("Signed-in user:", data.user.id);
+  showDashboard(data.user);
 });
 
 registerForm.addEventListener("submit", async (event) => {
@@ -121,6 +136,20 @@ registerForm.addEventListener("submit", async (event) => {
   }
 
   registerForm.reset();
+});
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showToast(error.message);
+    return;
+  }
+
+  document.getElementById("dashboardSection").style.display = "none";
+  document.querySelector(".form-wrap").style.display = "block";
+
+  showLogin();
+  showToast("You have logged out successfully.");
 });
 
 document.getElementById("forgotLink").addEventListener("click", async (event) => {
