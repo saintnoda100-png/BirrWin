@@ -30,7 +30,17 @@ function showDashboard(user) {
 
   document.getElementById("dashboardEmail").textContent =
     user.email || "Not available";
+document.getElementById("profileName").textContent =
+  user.user_metadata?.full_name || "Not provided";
 
+document.getElementById("profileEmail").textContent =
+  user.email || "Not available";
+
+document.getElementById("profilePhone").textContent =
+  user.phone_confirmed_at ? "Verified" : "Not verified";
+
+document.getElementById("profileStatus").textContent =
+  user.email_confirmed_at ? "Email confirmed" : "Email not confirmed";
   document.getElementById("dashboardPhone").textContent =
     user.phone_confirmed_at
       ? user.phone || "Verified"
