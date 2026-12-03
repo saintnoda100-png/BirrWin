@@ -32,6 +32,11 @@ function showDashboard(user) {
     user.email || "Not available";
 document.getElementById("profileName").textContent =
   user.user_metadata?.full_name || "Not provided";
+document.getElementById("editFullName").value =
+  user.user_metadata?.full_name || "";
+
+document.getElementById("editPhone").value =
+  user.user_metadata?.phone_number || "";
 
 document.getElementById("profileEmail").textContent =
   user.email || "Not available";
