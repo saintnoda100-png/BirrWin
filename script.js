@@ -172,3 +172,14 @@ document.getElementById("forgotLink").addEventListener("click", async (event) =>
 });
 
 document.getElementById("googleDemo").style.display = "none";
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    console.error("Session check failed:", error.message);
+    return;
+  }
+
+  if (data.session) {
+    showDashboard(data.session.user);
+  }
+});
