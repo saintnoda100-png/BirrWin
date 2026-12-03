@@ -1,6 +1,6 @@
 
 const supabaseClient = window.supabase.createClient(
-  "https://fscsibokkbyrxgezovln.supabase.co/rest/v1/",
+  "https://fscsibokkbyrxgezovln.supabase.co",
   "sb_publishable_nJPGQG18O6LVEDggENG_ug_PZlYFEnn"
 );
 
