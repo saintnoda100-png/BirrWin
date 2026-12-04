@@ -255,7 +255,7 @@ document.querySelectorAll(".sports-tab").forEach((tab) => {
 document.querySelectorAll(".sport-button").forEach((button) => {
   button.addEventListener("click", () => {
     const sport = button.dataset.sport;
-
+alert("Selected sport: " + sport);
     document.querySelectorAll(".sport-button").forEach((item) => {
       item.classList.remove("active");
     });
