@@ -95,3 +95,123 @@ form label{display:block;font-size:12px;font-weight:600;color:#dedfe3;margin-bot
  .login-footer a{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* BIRRWIN SPORTS PLAYGROUND */
+
+.sports-playground {
+  width: 100%;
+  margin: 25px 0;
+  padding: 18px;
+  background: #111114;
+  color: #ffffff;
+  border: 1px solid #303036;
+  border-radius: 12px;
+}
+
+.sports-header {
+  border-bottom: 1px solid #303036;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.sports-header h2 {
+  color: #ef4444;
+  font-size: 23px;
+  margin-bottom: 16px;
+}
+
+.sports-nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sports-tab {
+  background: #25252b;
+  color: #ffffff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.sports-tab.active,
+.sports-tab:hover {
+  background: #dc2626;
+}
+
+.sports-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 210px;
+  gap: 14px;
+  align-items: start;
+}
+
+.sports-sidebar,
+.sports-main,
+.bet-slip {
+  background: #1b1b20;
+  border: 1px solid #303036;
+  border-radius: 9px;
+  padding: 14px;
+}
+
+.sports-sidebar h3,
+.sports-main h3,
+.bet-slip h3 {
+  color: #f87171;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.sports-sidebar button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 9px;
+  margin-bottom: 7px;
+  color: #eeeeee;
+  background: #27272d;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sports-sidebar button:hover {
+  background: #3b2528;
+}
+
+.matches-panel {
+  min-height: 150px;
+}
+
+.matches-panel p,
+.bet-slip p {
+  color: #b5b5bd;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+  .sports-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sports-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .sports-sidebar h3 {
+    grid-column: 1 / -1;
+  }
+
+  .sports-sidebar button {
+    margin: 0;
+  }
+
+  .bet-slip {
+    width: 100%;
+  }
+}
