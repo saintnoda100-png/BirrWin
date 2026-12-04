@@ -232,3 +232,23 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
     showDashboard(data.session.user);
   }
 });
+document.querySelectorAll(".sports-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const selectedTab = tab.dataset.tab;
+
+    document.querySelectorAll(".sports-tab").forEach((button) => {
+      button.classList.remove("active");
+    });
+
+    tab.classList.add("active");
+
+    document.getElementById("liveMatches").style.display =
+      selectedTab === "live" ? "block" : "none";
+
+    document.getElementById("upcomingMatches").style.display =
+      selectedTab === "upcoming" ? "block" : "none";
+
+    document.getElementById("resultsMatches").style.display =
+      selectedTab === "results" ? "block" : "none";
+  });
+});
