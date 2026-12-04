@@ -252,3 +252,26 @@ document.querySelectorAll(".sports-tab").forEach((tab) => {
       selectedTab === "results" ? "block" : "none";
   });
 });
+document.querySelectorAll(".sport-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const sport = button.dataset.sport;
+
+    document.querySelectorAll(".sport-button").forEach((item) => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const sportName =
+      sport.charAt(0).toUpperCase() + sport.slice(1);
+
+    document.querySelector("#liveMatches h3").textContent =
+      "🔴 Live " + sportName + " Matches";
+
+    document.querySelector("#upcomingMatches h3").textContent =
+      "📅 Upcoming " + sportName + " Matches";
+
+    document.querySelector("#resultsMatches h3").textContent =
+      "🏆 " + sportName + " Results";
+  });
+});
