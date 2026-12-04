@@ -128,7 +128,51 @@
   <p>Email: <span id="dashboardEmail"></span></p>
   <p>Phone: <span id="dashboardPhone">Not verified</span></p>
   <p>Account status: <span id="dashboardStatus">Active</span></p>
+<div id="sportsPlayground" class="sports-playground">
 
+  <div class="sports-header">
+    <h2>⚽ BIRRWIN SPORTS</h2>
+    <nav class="sports-nav">
+      <button type="button" class="sports-tab active" data-tab="live">LIVE</button>
+      <button type="button" class="sports-tab" data-tab="upcoming">UPCOMING</button>
+      <button type="button" class="sports-tab" data-tab="results">RESULTS</button>
+    </nav>
+  </div>
+
+  <div class="sports-layout">
+
+    <aside class="sports-sidebar">
+      <h3>SPORTS</h3>
+      <button type="button">⚽ Football</button>
+      <button type="button">🏀 Basketball</button>
+      <button type="button">🎾 Tennis</button>
+      <button type="button">🏐 Volleyball</button>
+    </aside>
+
+    <main class="sports-main">
+      <div id="liveMatches" class="matches-panel">
+        <h3>🔴 Live matches</h3>
+        <p>No live matches available right now.</p>
+      </div>
+
+      <div id="upcomingMatches" class="matches-panel" style="display:none;">
+        <h3>📅 Upcoming matches</h3>
+        <p>Upcoming fixtures will appear here.</p>
+      </div>
+
+      <div id="resultsMatches" class="matches-panel" style="display:none;">
+        <h3>🏆 Results</h3>
+        <p>Match results will appear here.</p>
+      </div>
+    </main>
+
+    <aside class="bet-slip">
+      <h3>BET SLIP</h3>
+      <p>No selections yet.</p>
+    </aside>
+
+  </div>
+</div>
   <button id="logoutButton" class="submit-btn" type="button">
     Log out
   </button>
