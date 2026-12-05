@@ -191,5 +191,52 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
+
+
+
+
+
+<!-- MATCHIQ VIRTUAL BET SLIP -->
+<section id="bet-slip" class="bet-slip">
+  <h2>My Bet Slip</h2>
+
+  <div id="slip-items">
+    Click an odd to add to slip
+  </div>
+
+  <div class="slip-summary">
+    <p>
+      Combined Odds:
+      <strong id="combined-odds">0.00</strong>
+    </p>
+
+    <label for="stake-input">Virtual Stake</label>
+    <input
+      id="stake-input"
+      type="number"
+      min="0.01"
+      step="0.01"
+      placeholder="Enter virtual stake"
+    />
+
+    <p>
+      Potential Payout:
+      <strong id="payout">0.00</strong>
+    </p>
+
+    <p>
+      Virtual Balance:
+      <strong id="balance">0.00</strong>
+    </p>
+
+    <button id="place-bet-btn" type="button">
+      Place Virtual Bet
+    </button>
+  </div>
+
+  <h3>Recent Bet History</h3>
+  <div id="bet-history"></div>
+</section>
+
 </body>
 </html>
