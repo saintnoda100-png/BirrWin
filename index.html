@@ -1,204 +1,241 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
-  <meta name="description" content="Birrwin — sports, live action and entertainment. Demo login interface.">
-  <title>Birrwin | Sign in</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEXBET // Next-Gen Sportsbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Odds Flash Animations */
+    @keyframes flashGreen {
+      0% { background-color: rgba(16, 185, 129, 0.45); border-color: #10b981; }
+      100% { background-color: #161f33; border-color: #1e293b; }
+    }
+    @keyframes flashRed {
+      0% { background-color: rgba(239, 68, 68, 0.45); border-color: #ef4444; }
+      100% { background-color: #161f33; border-color: #1e293b; }
+    }
+    .odds-up { animation: flashGreen 1.2s ease-out; }
+    .odds-down { animation: flashRed 1.2s ease-out; }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Birrwin home"><span class="brand-mark">B</span><span>birr<span class="brand-red">win</span></span></a>
-    <nav class="top-links" aria-label="Main navigation">
-      <a href="#sports">Sports</a><a href="#live">Live</a><a href="#promotions">Promotions</a>
-    </nav>
-    <div class="top-actions">
-      <span class="language">EN <span aria-hidden="true">⌄</span></span>
-      <a class="register" href="#register">Register</a>
+<body class="h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="h-16 bg-[#0f1624]/90 backdrop-blur-md border-b border-slate-800/80 px-6 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-8">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950 font-bold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+          APEX<span class="text-emerald-400">BET</span>
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+        <a href="#" class="text-white border-b-2 border-emerald-400 py-5">Sportsbook</a>
+        <a href="#" class="hover:text-white transition flex items-center gap-1.5">
+          Live In-Play
+          <span class="px-1.5 py-0.5 text-[10px] font-bold bg-rose-500/20 text-rose-400 rounded-full animate-pulse">LIVE</span>
+        </a>
+        <a href="#" class="hover:text-white transition">Esports</a>
+        <a href="#" class="hover:text-white transition">Promotions</a>
+      </nav>
+    </div>
+
+    <!-- Wallet & Profile -->
+    <div class="flex items-center gap-4">
+      <div class="bg-[#161f33] border border-slate-700/60 rounded-xl px-4 py-1.5 flex items-center gap-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Balance</div>
+          <div id="user-balance" class="font-mono text-sm font-bold text-emerald-400">$2,500.00</div>
+        </div>
+        <button onclick="depositFunds()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-lg transition shadow-md shadow-emerald-500/20">
+          + Deposit
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="page-shell">
-    <section class="visual-panel" aria-label="Birrwin welcome">
-      <div class="visual-overlay"></div>
-      <div class="visual-content">
-        <div class="eyebrow"><span class="live-dot"></span> THE GAME IS ON</div>
-        <h1>Make every<br><em>moment</em> count.</h1>
-        <p>Step into the action. Follow the games, explore the markets and enjoy the experience.</p>
-        <div class="visual-foot"><span class="ball-icon">⚽</span><span>SPORTS · LIVE · ENTERTAINMENT</span></div>
+  <!-- Main Workspace -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- Left Sidebar: Sports Navigation -->
+    <aside class="w-60 bg-[#0d1320] border-r border-slate-800/80 p-4 hidden lg:flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-2">Sports</div>
+        <ul id="sport-filters" class="space-y-1">
+          <li>
+            <button data-sport="ALL" class="sport-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 font-semibold text-sm transition">
+              <span>🔥 All Featured</span>
+              <span class="text-xs bg-emerald-500/20 px-2 py-0.5 rounded-md">6</span>
+            </button>
+          </li>
+          <li>
+            <button data-sport="Football" class="sport-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white font-medium text-sm transition">
+              <span>⚽ Football</span>
+              <span class="text-xs text-slate-500">3</span>
+            </button>
+          </li>
+          <li>
+            <button data-sport="Basketball" class="sport-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white font-medium text-sm transition">
+              <span>🏀 Basketball</span>
+              <span class="text-xs text-slate-500">2</span>
+            </button>
+          </li>
+          <li>
+            <button data-sport="Esports" class="sport-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white font-medium text-sm transition">
+              <span>🎮 Esports</span>
+              <span class="text-xs text-slate-500">1</span>
+            </button>
+          </li>
+        </ul>
       </div>
-      <div class="stadium-lines"></div>
-    </section>
 
-    <section class="login-panel">
-      <div class="mobile-brand brand"><span class="brand-mark">B</span><span>birr<span class="brand-red">win</span></span></div>
-      <div class="form-wrap">
-        <div class="form-heading">
-          <div class="eyebrow muted">WELCOME BACK</div>
-          <h2>Sign in to Birrwin</h2>
-          <p>Enter your details to continue.</p>
+      <div class="bg-gradient-to-br from-indigo-900/40 to-purple-900/40 border border-indigo-500/20 rounded-2xl p-4">
+        <div class="text-xs font-bold text-indigo-300 uppercase mb-1">Parlay Boost</div>
+        <p class="text-xs text-slate-300 leading-relaxed mb-3">Add 3+ selections to your slip for an instant <span class="text-emerald-400 font-bold">+15% payout boost</span>.</p>
+        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+          <div id="boost-bar" class="bg-gradient-to-r from-indigo-400 to-emerald-400 h-full w-0 transition-all duration-300"></div>
         </div>
-
-        <div class="demo-note"><span class="info-icon">i</span><span><strong>Demo interface</strong> — this prototype does not connect to a real account or collect credentials. Use any sample details.</span></div>
-
-        <form id="loginForm" novalidate>
-          <label for="username">Email, username or phone</label>
-          <div class="input-wrap"><span class="field-icon">◉</span><input id="username" name="username" type="text" placeholder="Enter email, username or phone" autocomplete="username" required></div>
-
-          <div class="label-row"><label for="password">Password</label><a href="#forgot" id="forgotLink">Forgot password?</a></div>
-          <div class="input-wrap"><span class="field-icon">▣</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="show-password" type="button" id="togglePassword" aria-label="Show password">Show</button></div>
-
-          <div class="form-options"><label class="remember"><input type="checkbox" id="remember"> <span>Remember me</span></label><span class="secure"><span>●</span> Secure demo</span></div>
-          <button class="submit-btn" type="submit">Sign in <span aria-hidden="true">→</span></button>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
-<div id="registerSection" style="display:none;">
-  <h2>Create your Birrwin account</h2>
-  <p>Enter your details to register.</p>
-
-  <form id="registerForm">
-    <label for="regEmail">Email address</label>
-    <div class="input-wrap">
-      <input id="regEmail" type="email" placeholder="Enter your email" required>
-    </div>
-
-    <label for="regPhone">Phone number</label>
-    <div class="input-wrap">
-      <input id="regPhone" type="tel" placeholder="+2519XXXXXXXX" required>
-    </div>
-
-    <label for="regPassword">Create password</label>
-    <div class="input-wrap">
-      <input id="regPassword" type="password" placeholder="Create a password" required minlength="8">
-    </div>
-
-    <button class="submit-btn" type="submit">Create account</button>
-    <p id="registerStatus" class="form-status" role="status"></p>
-  </form>
-
-  <p class="signup">
-    Already registered?
-    <a href="#" id="backToLogin">Sign in</a>
-  </p>
-</div>
-
-
-        <div class="separator"><span></span><small>OR CONTINUE WITH</small><span></span></div>
-        <button class="alt-login" id="googleDemo" type="button"><span class="google-g">G</span> Google <small>Demo only</small></button>
-        <p class="signup">New to Birrwin? <a href="#register" id="registerLink">Create an account</a></p>
       </div>
-     
-<section id="dashboardSection" style="display:none; width:100%; max-width:500px; margin:auto;">
-  <div class="eyebrow muted">ACCOUNT OVERVIEW</div>
-  <h2>Welcome to Birrwin!</h2>
-  <p>Your account dashboard</p>
+    </aside>
 
-  <div class="demo-note">
-    <span>●</span>
-    <span>Your account is connected to Birrwin.</span>
-  </div>
-
-  <h3>My Profile</h3>
-<div class="profile-details">
-  <p>Full name: <span id="profileName">Not provided</span></p>
-  <p>Email: <span id="profileEmail"></span></p>
-  <p>Phone: <span id="profilePhone">Not verified</span></p>
-  <p>Account status: <span id="profileStatus"></span></p>
-</div>
-<div id="editProfileSection">
-  <h3>Edit My Profile</h3>
-
-  <label for="editFullName">Full name</label>
-  <input id="editFullName" type="text" placeholder="Enter your full name">
-
-  <label for="editPhone">Phone number</label>
-  <input id="editPhone" type="tel" placeholder="+2519XXXXXXXX">
-
-  <button id="saveProfileButton" class="submit-btn" type="button">
-    Save Profile
-  </button>
-
-  <p id="profileUpdateStatus" role="status"></p>
-</div>
-  <p>Email: <span id="dashboardEmail"></span></p>
-  <p>Phone: <span id="dashboardPhone">Not verified</span></p>
-  <p>Account status: <span id="dashboardStatus">Active</span></p>
-<div id="sportsPlayground" class="sports-playground">
-
-  <div class="sports-header">
-    <h2>⚽ BIRRWIN SPORTS</h2>
-    <nav class="sports-nav">
-      <button type="button" class="sports-tab active" data-tab="live">LIVE</button>
-      <button type="button" class="sports-tab" data-tab="upcoming">UPCOMING</button>
-      <button type="button" class="sports-tab" data-tab="results">RESULTS</button>
-    </nav>
-  </div>
-
-  <div class="sports-layout">
-
-    <aside class="sports-sidebar">
-      <h3>SPORTS</h3>
-      <button type="button" class="sport-button active" data-sport="football">
-  ⚽ Football
-</button>
-      <button type="button" class="sport-button" data-sport="basketball">
-  🏀 Basketball
-</button>
-     <button type="button" class="sport-button" data-sport="tennis">
-  🎾 Tennis
-</button>
-      <button type="button" class="sport-button" data-sport="volleyball">
-  🏐 Volleyball
-</button>
-
-    <main class="sports-main">
-      <div id="liveMatches" class="matches-panel">
-        <h3>🔴 Live matches</h3>
-        <p>No live matches available right now.</p>
+    <!-- Center Feed: Hero Banner & Live Matches -->
+    <main class="flex-1 overflow-y-auto p-6 space-y-6">
+      
+      <!-- Featured Banner -->
+      <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-slate-900 via-[#131d33] to-emerald-950/50 border border-slate-800 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-lg z-10">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+            CHAMPIONS NIGHT LIVE
+          </span>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+            Real-Time Odds. Instant Settlement.
+          </h1>
+          <p class="text-sm text-slate-400">
+            Click any market odds below to build single or multi-leg parlay bets with live market updates.
+          </p>
+        </div>
+        <div class="flex gap-3 z-10">
+          <div class="bg-slate-950/70 backdrop-blur border border-slate-800 rounded-xl p-3 text-center min-w-[90px]">
+            <div class="text-xs text-slate-400">Live Events</div>
+            <div class="text-xl font-bold font-mono text-white">24</div>
+          </div>
+          <div class="bg-slate-950/70 backdrop-blur border border-slate-800 rounded-xl p-3 text-center min-w-[90px]">
+            <div class="text-xs text-slate-400">Avg Payout</div>
+            <div class="text-xl font-bold font-mono text-emerald-400">98.4%</div>
+          </div>
+        </div>
       </div>
 
-      <div id="upcomingMatches" class="matches-panel" style="display:none;">
-        <h3>📅 Upcoming matches</h3>
-        <p>Upcoming fixtures will appear here.</p>
+      <!-- Section Header -->
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold flex items-center gap-2">
+          <span>Live & Upcoming Markets</span>
+          <span class="text-xs font-normal text-slate-400 bg-slate-800/80 px-2.5 py-0.5 rounded-full">Auto-updating odds</span>
+        </h2>
+        <div class="text-xs text-slate-400 hidden sm:block">1 = Home &nbsp;|&nbsp; X = Draw &nbsp;|&nbsp; 2 = Away</div>
       </div>
 
-      <div id="resultsMatches" class="matches-panel" style="display:none;">
-        <h3>🏆 Results</h3>
-        <p>Match results will appear here.</p>
+      <!-- Matches Container -->
+      <div id="matches-container" class="space-y-3">
+        <!-- Populated dynamically by script.js -->
       </div>
+
     </main>
 
-    <aside class="bet-slip">
-      <h3>BET SLIP</h3>
-      <p>No selections yet.</p>
+    <!-- Right Sidebar: Interactive Bet Slip -->
+    <aside class="w-80 xl:w-96 bg-[#0d1320] border-l border-slate-800/80 flex flex-col">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-base">Bet Slip</span>
+          <span id="slip-count" class="bg-emerald-500 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button onclick="clearSlip()" class="text-xs text-slate-400 hover:text-rose-400 transition">Clear All</button>
+      </div>
+
+      <!-- Slip Items List -->
+      <div id="slip-items" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div class="h-full flex flex-col items-center justify-center text-center text-slate-500 px-4">
+          <svg class="w-12 h-12 mb-3 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <p class="text-sm font-medium text-slate-400">Your bet slip is empty</p>
+          <p class="text-xs mt-1">Select any odds from the matches to start building your bet.</p>
+        </div>
+      </div>
+
+      <!-- Slip Calculation & Checkout Footer -->
+      <div class="p-4 bg-[#111827] border-t border-slate-800 space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400">Bet Type</span>
+          <span id="bet-type-badge" class="font-bold text-indigo-400 uppercase">Single</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+            <span>Wager Amount ($)</span>
+            <div class="space-x-1">
+              <button onclick="setQuickStake(25)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-0.5 rounded text-[11px] font-mono">$25</button>
+              <button onclick="setQuickStake(100)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-0.5 rounded text-[11px] font-mono">$100</button>
+              <button onclick="setQuickStake(500)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-0.5 rounded text-[11px] font-mono">$500</button>
+            </div>
+          </div>
+          <input id="stake-input" type="number" min="1" value="50" oninput="updateCalculations()"
+            class="w-full bg-[#090d16] border border-slate-700 focus:border-emerald-500 focus:outline-none rounded-xl px-3.5 py-2.5 font-mono font-bold text-white text-right" />
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-slate-800/80 text-sm">
+          <div class="flex justify-between text-slate-400">
+            <span>Total Odds</span>
+            <span id="total-odds" class="font-mono font-bold text-white">0.00</span>
+          </div>
+          <div id="boost-row" class="hidden flex justify-between text-emerald-400 text-xs">
+            <span>Parlay Boost (+15%)</span>
+            <span id="boost-amount" class="font-mono">+$0.00</span>
+          </div>
+          <div class="flex justify-between items-center pt-1">
+            <span class="font-semibold text-slate-200">Est. Payout</span>
+            <span id="est-payout" class="font-mono text-lg font-extrabold text-emerald-400">$0.00</span>
+          </div>
+        </div>
+
+        <button id="place-bet-btn" onclick="placeBet()" disabled
+          class="w-full py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider transition duration-200 bg-slate-800 text-slate-500 cursor-not-allowed">
+          Place Bet
+        </button>
+      </div>
     </aside>
 
   </div>
-</div>
-  <button id="logoutButton" class="submit-btn" type="button">
-    Log out
-  </button>
-</section>
- <footer class="login-footer"><span>© <span id="year"></span> Birrwin</span><span><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#help">Help</a></span></footer>
-    </section>
-  </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/50 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg" class="text-sm font-medium">Bet placed successfully!</span>
+  </div>
 
-
-
-
-
-
-    
-
-
+  <script src="script.js"></script>
 </body>
 </html>
