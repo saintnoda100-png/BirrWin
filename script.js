@@ -98,16 +98,20 @@ const matches = [
   }
 ];
 
-document.addEventListener('DOMContentLoaded', () => {
+
+document.addEventListener('DOMContentLoaded', async () => {
   ensureCompatibleLayout();
   renderSportNavigation();
   renderMatches();
   renderBetSlip();
-  renderHistory();
   updateBalanceUI();
   startClock();
   bindSearch();
+
+  await loadSavedBets();
+  renderHistory();
 });
+
 
 function ensureCompatibleLayout() {
   document.querySelectorAll('button[onclick^="setQuickStake("]').forEach(button => {
