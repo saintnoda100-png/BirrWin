@@ -731,6 +731,49 @@ async function placeBet() {
 }
 
 
+async function loadSavedBets() {
+  try {
+    const { data: { user }, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+      placedBets = [];
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from('demo_bets')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Could not load saved bets:', error);
+      showToast('Could not load saved demo bets.');
+      return;
+    }
+
+    placedBets = (data || []).map(bet => ({
+      id: `DB-${bet.id}`,
+      selections: bet.selections || [],
+      stake: Number(bet.stake),
+      odds: (
+        Number(bet.potential_payout) / Number(bet.stake)
+      ).toFixed(2),
+      payout: money(Number(bet.potential_payout)),
+      time: new Date(bet.created_at).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit'
+      }),
+      status: 'DEMO ACCEPTED'
+    }));
+
+  } catch (error) {
+    console.error('Saved bets loading error:', error);
+    showToast('Unable to load saved demo bets.');
+  }
+}
+
 // ==========================================
 // MY BETS HISTORY
 // ==========================================
