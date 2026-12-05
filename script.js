@@ -644,7 +644,8 @@ function updateCalculations() {
 // DEMO BET PLACEMENT
 // ==========================================
 
-function placeBet() {
+
+async function placeBet() {
   const stakeInput = document.getElementById('stake-input');
   if (!stakeInput || betSlip.length === 0) return;
 
@@ -660,41 +661,71 @@ function placeBet() {
     return;
   }
 
-  const combinedOdds = betSlip.reduce(
-    (total, item) => total * item.odds,
-    1
-  );
+  try {
+    const { data: { user }, error: userError } =
+      await supabaseClient.auth.getUser();
 
-  const payoutText =
-    document.getElementById('est-payout')?.textContent || money(0);
+    if (userError || !user) {
+      showToast('Please log in before placing a demo bet.');
+      return;
+    }
 
-  balance -= stake;
+    const combinedOdds = betSlip.reduce(
+      (total, item) => total * item.odds,
+      1
+    );
 
-  updateBalanceUI();
+    const potentialPayout = stake * combinedOdds;
 
-  const ticket = {
-    id: `DEMO-${Math.floor(100000 + Math.random() * 900000)}`,
-    type: betSlip.length > 1
-      ? `Accumulator (${betSlip.length})`
-      : 'Single',
-    selections: betSlip.map(item => ({ ...item })),
-    stake,
-    odds: combinedOdds.toFixed(2),
-    payout: payoutText,
-    time: new Date().toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit'
-    }),
-    status: 'DEMO ACCEPTED'
-  };
+    const selections = betSlip.map(item => ({ ...item }));
 
-  placedBets.unshift(ticket);
+    const { error } = await supabaseClient
+      .from('demo_bets')
+      .insert({
+        user_id: user.id,
+        stake: stake,
+        potential_payout: potentialPayout,
+        selections: selections
+      });
 
-  renderHistory();
-  showToast(`Demo ticket created: ${ticket.id}`);
+    if (error) {
+      console.error('Supabase bet error:', error);
+      showToast('Could not save your demo bet. Please try again.');
+      return;
+    }
 
-  clearSlip();
+    balance -= stake;
+    updateBalanceUI();
+
+    const ticket = {
+      id: `DEMO-${Math.floor(100000 + Math.random() * 900000)}`,
+      type: selections.length > 1
+        ? `Accumulator (${selections.length})`
+        : 'Single',
+      selections: selections,
+      stake: stake,
+      odds: combinedOdds.toFixed(2),
+      payout: money(potentialPayout),
+      time: new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit'
+      }),
+      status: 'DEMO ACCEPTED'
+    };
+
+    placedBets.unshift(ticket);
+
+    renderHistory();
+    showToast(`Demo ticket saved: ${ticket.id}`);
+
+    clearSlip();
+
+  } catch (error) {
+    console.error('Bet placement error:', error);
+    showToast('Something went wrong. Please try again.');
+  }
 }
+
 
 // ==========================================
 // MY BETS HISTORY
