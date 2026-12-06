@@ -682,3 +682,43 @@ html[data-theme="light"] #panel-betslip .bg-amber-400 {
   background: #F4BE1D !important;
   color: #1F242D !important;
 }
+/* =========================================
+   BIRRWIN MY BETS - LIGHT MODE
+========================================= */
+
+html[data-theme="light"] #panel-mybets {
+  color: #1F242D !important;
+}
+
+/* Ticket cards */
+html[data-theme="light"] #panel-mybets .bg-\[\#18202e\] {
+  background: #FFFFFF !important;
+  border-color: #E2E6EC !important;
+}
+
+/* Ticket text */
+html[data-theme="light"] #panel-mybets .text-white,
+html[data-theme="light"] #panel-mybets .text-slate-300 {
+  color: #1F242D !important;
+}
+
+/* Secondary information */
+html[data-theme="light"] #panel-mybets .text-slate-400,
+html[data-theme="light"] #panel-mybets .text-slate-500 {
+  color: #7A8291 !important;
+}
+
+/* Ticket separators */
+html[data-theme="light"] #panel-mybets .border-slate-800 {
+  border-color: #E2E6EC !important;
+}
+
+/* Accepted status */
+html[data-theme="light"] #panel-mybets .text-emerald-400 {
+  color: #28A745 !important;
+}
+
+/* Potential payout */
+html[data-theme="light"] #panel-mybets .text-emerald-400.font-mono {
+  color: #28A745 !important;
+}
