@@ -722,3 +722,31 @@ html[data-theme="light"] #panel-mybets .text-emerald-400 {
 html[data-theme="light"] #panel-mybets .text-emerald-400.font-mono {
   color: #28A745 !important;
 }
+/* =========================================
+   BIRRWIN PARLAY BOOST - LIGHT MODE
+========================================= */
+
+html[data-theme="light"] .birrwin-parlay-card {
+  background: linear-gradient(135deg, #E9ECF1, #DDF5F0) !important;
+  border-color: #C9E8E2 !important;
+}
+
+html[data-theme="light"] .birrwin-parlay-card .text-indigo-300 {
+  color: #1F242D !important;
+}
+
+html[data-theme="light"] .birrwin-parlay-card .text-slate-300 {
+  color: #586273 !important;
+}
+
+html[data-theme="light"] .birrwin-parlay-card .text-emerald-400 {
+  color: #28A745 !important;
+}
+
+html[data-theme="light"] .birrwin-parlay-card .bg-slate-800 {
+  background: #FFFFFF !important;
+}
+
+html[data-theme="light"] .birrwin-parlay-card #boost-bar {
+  background: linear-gradient(to right, #37C6D0, #52D6B8) !important;
+}
