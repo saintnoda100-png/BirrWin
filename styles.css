@@ -382,3 +382,66 @@ html[data-theme="light"] .submit-btn:hover,
 html[data-theme="light"] .register:hover {
   background: #D9A30E;
 }
+
+/* =========================================
+   BIRRWIN - ACTUAL SPORTSBOOK HEADER
+   LIGHT MODE
+========================================= */
+
+html[data-theme="light"] header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: #E2E6EC !important;
+  color: #1F242D;
+}
+
+/* Brand name */
+html[data-theme="light"] header .bg-gradient-to-r {
+  background: none !important;
+  color: #1F242D !important;
+  -webkit-text-fill-color: #1F242D !important;
+}
+
+html[data-theme="light"] header .text-emerald-400 {
+  color: #D9A30E !important;
+  -webkit-text-fill-color: #D9A30E !important;
+}
+
+/* Logo icon background */
+html[data-theme="light"] header .bg-gradient-to-br {
+  background: #F4BE1D !important;
+}
+
+/* Navigation */
+html[data-theme="light"] header nav {
+  color: #7A8291 !important;
+}
+
+html[data-theme="light"] header nav a {
+  color: #7A8291 !important;
+}
+
+html[data-theme="light"] header nav a.text-white {
+  color: #1F242D !important;
+  border-color: #F4BE1D !important;
+}
+
+/* Wallet */
+html[data-theme="light"] header .birrwin-wallet {
+  background: #F3F5F8 !important;
+  border-color: #E2E6EC !important;
+}
+
+html[data-theme="light"] header .birrwin-wallet .text-slate-400 {
+  color: #7A8291 !important;
+}
+
+html[data-theme="light"] header .birrwin-wallet .text-emerald-400 {
+  color: #28A745 !important;
+}
+
+/* Deposit button */
+html[data-theme="light"] header .birrwin-wallet button {
+  background: #F4BE1D !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
