@@ -938,6 +938,11 @@ document.addEventListener('DOMContentLoaded', loadTheme);
 
 function switchMobileTab(tab) {
   const workspace = document.getElementById('main-workspace');
+  const header = document.getElementById('main-header');
+
+if (header) {
+  header.classList.toggle('hidden', tab !== 'matches');
+}
   const main = workspace?.querySelector('main');
   const betSlip = workspace?.querySelector('#panel-betslip')?.closest('aside');
   const history = document.getElementById('panel-mybets');
