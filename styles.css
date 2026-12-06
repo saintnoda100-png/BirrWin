@@ -445,3 +445,100 @@ html[data-theme="light"] header .birrwin-wallet button {
   color: #FFFFFF !important;
   box-shadow: none !important;
 }
+
+/* =========================================
+   BIRRWIN SPORTSBOOK - MAIN LIGHT MODE
+========================================= */
+
+html[data-theme="light"] body {
+  background: #F3F5F8 !important;
+  color: #1F242D !important;
+}
+
+/* Main workspace */
+html[data-theme="light"] main {
+  background: #F3F5F8 !important;
+  color: #1F242D !important;
+}
+
+/* Left sports sidebar */
+html[data-theme="light"] body > div > aside:first-of-type {
+  background: #FFFFFF !important;
+  border-color: #E2E6EC !important;
+}
+
+/* Sports sidebar labels */
+html[data-theme="light"] aside .text-slate-500,
+html[data-theme="light"] aside .text-slate-400 {
+  color: #7A8291 !important;
+}
+
+/* Featured banner */
+html[data-theme="light"] main > div:first-child {
+  background: linear-gradient(120deg, #37C6D0, #52D6B8) !important;
+  border-color: #E2E6EC !important;
+}
+
+html[data-theme="light"] main > div:first-child h1 {
+  color: #1F242D !important;
+}
+
+html[data-theme="light"] main > div:first-child p {
+  color: #34404A !important;
+}
+
+/* Banner information cards */
+html[data-theme="light"] main > div:first-child .bg-slate-950\/70 {
+  background: rgba(255,255,255,0.75) !important;
+  border-color: rgba(255,255,255,0.8) !important;
+}
+
+html[data-theme="light"] main > div:first-child .text-white {
+  color: #1F242D !important;
+}
+
+/* Section headings */
+html[data-theme="light"] main h2 {
+  color: #1F242D !important;
+}
+
+html[data-theme="light"] main .text-slate-400 {
+  color: #7A8291 !important;
+}
+
+/* Bet slip */
+html[data-theme="light"] body > div > aside:last-of-type {
+  background: #FFFFFF !important;
+  color: #1F242D !important;
+  border-color: #E2E6EC !important;
+}
+
+html[data-theme="light"] body > div > aside:last-of-type .border-slate-800,
+html[data-theme="light"] body > div > aside:last-of-type .border-slate-800\/80 {
+  border-color: #E2E6EC !important;
+}
+
+html[data-theme="light"] body > div > aside:last-of-type .bg-\[\#111827\] {
+  background: #E9ECF1 !important;
+}
+
+html[data-theme="light"] body > div > aside:last-of-type .bg-\[\#090d16\] {
+  background: #F3F5F8 !important;
+  color: #1F242D !important;
+  border-color: #E2E6EC !important;
+}
+
+html[data-theme="light"] body > div > aside:last-of-type .text-white,
+html[data-theme="light"] body > div > aside:last-of-type .text-slate-200 {
+  color: #1F242D !important;
+}
+
+html[data-theme="light"] body > div > aside:last-of-type .text-slate-400,
+html[data-theme="light"] body > div > aside:last-of-type .text-slate-500 {
+  color: #7A8291 !important;
+}
+
+/* Odds and payout emphasis */
+html[data-theme="light"] .text-emerald-400 {
+  color: #28A745 !important;
+}
