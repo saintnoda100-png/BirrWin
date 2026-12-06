@@ -542,3 +542,72 @@ html[data-theme="light"] body > div > aside:last-of-type .text-slate-500 {
 html[data-theme="light"] .text-emerald-400 {
   color: #28A745 !important;
 }
+/* =========================================
+   BIRRWIN MATCH CARDS - LIGHT MODE
+========================================= */
+
+/* Match card */
+html[data-theme="light"] [class~="bg-[#151b26]"] {
+  background: #FFFFFF !important;
+  border-color: #E2E6EC !important;
+  color: #1F242D !important;
+}
+
+/* Match card hover */
+html[data-theme="light"] [class~="hover:bg-[#18202d]"]:hover {
+  background: #FFFFFF !important;
+}
+
+/* League header */
+html[data-theme="light"] [class~="bg-[#11161f]"] {
+  background: #E9ECF1 !important;
+  border-color: #E2E6EC !important;
+}
+
+/* League name */
+html[data-theme="light"] .text-slate-400 {
+  color: #7A8291 !important;
+}
+
+/* Team names */
+html[data-theme="light"] .font-bold.text-sm.text-white {
+  color: #1F242D !important;
+}
+
+/* Match score */
+html[data-theme="light"] [class~="bg-[#0b0e14]"] {
+  background: #F3F5F8 !important;
+  border-color: #E2E6EC !important;
+  color: #1F242D !important;
+}
+
+/* Unselected odds buttons */
+html[data-theme="light"] [class~="bg-[#1c2331]"] {
+  background: #F3F5F8 !important;
+  border-color: #E2E6EC !important;
+  color: #1F242D !important;
+}
+
+/* Odds button hover */
+html[data-theme="light"] [class~="hover:bg-[#252f42]"]:hover {
+  background: #E9ECF1 !important;
+}
+
+/* Odds labels */
+html[data-theme="light"] button[class~="bg-[#1c2331]"] .text-slate-400 {
+  color: #7A8291 !important;
+}
+
+/* Locked odds */
+html[data-theme="light"] [class~="bg-[#10151f]"] {
+  background: #E9ECF1 !important;
+  border-color: #E2E6EC !important;
+  color: #7A8291 !important;
+}
+
+/* Keep selected odds gold */
+html[data-theme="light"] button[class~="bg-amber-400"] {
+  background: #F4BE1D !important;
+  border-color: #D9A30E !important;
+  color: #1F242D !important;
+}
