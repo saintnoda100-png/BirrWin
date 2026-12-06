@@ -847,3 +847,54 @@ html[data-theme="light"] #active-filter-badge {
     text-align: left;
   }
 }
+/* =====================================
+   BIRRWIN MOBILE FULL-SCREEN PANELS
+===================================== */
+
+@media (max-width: 767px) {
+
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+
+  #main-workspace {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  #main-workspace > main {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  #main-workspace > aside:last-child {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 100%;
+    border-left: none;
+    overflow-y: auto;
+  }
+
+  #panel-betslip,
+  #panel-mybets {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #mobile-bottom-nav {
+    bottom: 0;
+  }
+}
