@@ -215,3 +215,170 @@ form label{display:block;font-size:12px;font-weight:600;color:#dedfe3;margin-bot
     width: 100%;
   }
 }
+
+/* =========================================
+   BIRRWIN LIGHT MODE
+   Based on MobileUiTheme AppColors
+========================================= */
+
+html[data-theme="light"] body {
+  --bg: #F3F5F8;
+  --panel: #FFFFFF;
+  --panel2: #E9ECF1;
+  --text: #1F242D;
+  --muted: #7A8291;
+  --line: #E2E6EC;
+  background: #F3F5F8;
+  color: #1F242D;
+}
+
+html[data-theme="light"] .topbar {
+  background: #FFFFFF;
+  border-color: #E2E6EC;
+}
+
+html[data-theme="light"] .brand {
+  color: #1F242D;
+}
+
+html[data-theme="light"] .brand-red,
+html[data-theme="light"] .muted {
+  color: #D9A30E;
+}
+
+html[data-theme="light"] .brand-mark,
+html[data-theme="light"] .register,
+html[data-theme="light"] .submit-btn {
+  background: #F4BE1D;
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+html[data-theme="light"] .top-links a,
+html[data-theme="light"] .login-footer a,
+html[data-theme="light"] .language {
+  color: #7A8291;
+}
+
+html[data-theme="light"] .login-panel,
+html[data-theme="light"] .sports-sidebar,
+html[data-theme="light"] .sports-main,
+html[data-theme="light"] .bet-slip {
+  background: #FFFFFF;
+  color: #1F242D;
+  border-color: #E2E6EC;
+}
+
+html[data-theme="light"] .form-heading h2,
+html[data-theme="light"] form label {
+  color: #1F242D;
+}
+
+html[data-theme="light"] .form-heading p,
+html[data-theme="light"] .secure,
+html[data-theme="light"] .signup {
+  color: #7A8291;
+}
+
+html[data-theme="light"] .input-wrap,
+html[data-theme="light"] .alt-login {
+  background: #F3F5F8;
+  border-color: #E2E6EC;
+  color: #1F242D;
+}
+
+html[data-theme="light"] .input-wrap input {
+  color: #1F242D;
+}
+
+html[data-theme="light"] .demo-note {
+  background: #F3F5F8;
+  border-color: #E2E6EC;
+  color: #7A8291;
+}
+
+html[data-theme="light"] .demo-note strong {
+  color: #1F242D;
+}
+
+html[data-theme="light"] .sports-playground {
+  background: #F3F5F8;
+  color: #1F242D;
+  border-color: #E2E6EC;
+}
+
+html[data-theme="light"] .sports-header {
+  border-color: #E2E6EC;
+}
+
+html[data-theme="light"] .sports-header h2,
+html[data-theme="light"] .sports-sidebar h3,
+html[data-theme="light"] .sports-main h3,
+html[data-theme="light"] .bet-slip h3 {
+  color: #1F242D;
+}
+
+html[data-theme="light"] .sports-tab,
+html[data-theme="light"] .sports-sidebar button {
+  background: #E9ECF1;
+  color: #1F242D;
+}
+
+html[data-theme="light"] .sports-tab.active,
+html[data-theme="light"] .sports-tab:hover {
+  background: #F4BE1D;
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] .sports-sidebar button:hover {
+  background: #F4BE1D;
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] .matches-panel p,
+html[data-theme="light"] .bet-slip p {
+  color: #7A8291;
+}
+
+html[data-theme="light"] .separator span {
+  background: #E2E6EC;
+}
+
+html[data-theme="light"] .toast {
+  background: #FFFFFF;
+  color: #1F242D;
+  border-color: #E2E6EC;
+}
+
+html[data-theme="light"] .visual-panel {
+  background: linear-gradient(
+    125deg,
+    #37C6D0 0%,
+    #52D6B8 100%
+  );
+}
+
+html[data-theme="light"] .visual-panel:before {
+  background: linear-gradient(
+    90deg,
+    #37C6D0 0%,
+    #37C6D0B8 50%,
+    transparent 100%
+  );
+}
+
+html[data-theme="light"] .visual-content h1,
+html[data-theme="light"] .visual-content p,
+html[data-theme="light"] .visual-foot {
+  color: #1F242D;
+}
+
+html[data-theme="light"] .visual-content h1 em,
+html[data-theme="light"] .eyebrow {
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] .submit-btn:hover,
+html[data-theme="light"] .register:hover {
+  background: #D9A30E;
+}
