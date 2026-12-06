@@ -750,3 +750,19 @@ html[data-theme="light"] .birrwin-parlay-card .bg-slate-800 {
 html[data-theme="light"] .birrwin-parlay-card #boost-bar {
   background: linear-gradient(to right, #37C6D0, #52D6B8) !important;
 }
+/* =========================================
+   BIRRWIN FILTER LABELS - LIGHT MODE
+========================================= */
+
+/* Auto-updating odds */
+html[data-theme="light"] main h2 span[class~="bg-slate-800/80"] {
+  background: #E9ECF1 !important;
+  color: #7A8291 !important;
+}
+
+/* Active sports filter */
+html[data-theme="light"] #active-filter-badge {
+  background: #F4BE1D !important;
+  color: #1F242D !important;
+  border: 1px solid #D9A30E !important;
+}
