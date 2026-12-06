@@ -335,7 +335,24 @@
     </button>
   </nav>
   <!-- END MOBILE BOTTOM NAVIGATION -->
+<!-- MOBILE MENU PANEL -->
+<div id="mobile-menu-panel" class="hidden">
+  <h3>Menu</h3>
 
+  <button onclick="switchMobileTab('matches')">
+    Back to Matches
+  </button>
+
+  <button onclick="switchRightPanel('HISTORY'); switchMobileTab('history')">
+    My Bets & History
+  </button>
+
+  <button onclick="loadTheme()">
+    Theme Settings
+  </button>
+</div>
+<!-- END MOBILE MENU PANEL -->
+  
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/50 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300 z-50">
     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
