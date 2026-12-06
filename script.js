@@ -149,7 +149,7 @@ function ensureCompatibleLayout() {
     const originalChildren = Array.from(aside.children);
     const slipPanel = document.createElement('div');
     slipPanel.id = 'panel-betslip';
-    slipPanel.className = 'space-y-3';
+   slipPanel.className = 'flex flex-col flex-1 min-h-0 overflow-hidden';
 
     originalChildren.forEach(child => slipPanel.appendChild(child));
 
