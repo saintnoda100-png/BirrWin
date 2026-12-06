@@ -952,3 +952,23 @@ html[data-theme="light"] #active-filter-badge {
     z-index: 5;
   }
 }
+@media (max-width: 767px) {
+  #slip-checkout-footer {
+    padding: 10px !important;
+  }
+
+  #slip-checkout-footer > * + * {
+    margin-top: 7px !important;
+  }
+
+  #slip-checkout-footer input {
+    height: 48px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  #slip-checkout-footer button {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+}
