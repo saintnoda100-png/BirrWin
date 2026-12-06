@@ -932,4 +932,49 @@ function loadTheme() {
 }
 
 document.addEventListener('DOMContentLoaded', loadTheme);
+// =====================================
+// BIRRWIN MOBILE NAVIGATION
+// =====================================
 
+function switchMobileTab(tab) {
+  const workspace = document.getElementById('main-workspace');
+  const main = workspace?.querySelector('main');
+  const betSlip = workspace?.querySelector('#panel-betslip')?.closest('aside');
+  const history = document.getElementById('panel-mybets');
+  const menu = document.getElementById('mobile-menu-panel');
+
+  if (!workspace || window.innerWidth > 767) return;
+
+  document.querySelectorAll('.mobile-nav-btn').forEach(button => {
+    button.classList.toggle(
+      'active',
+      button.dataset.tab === tab
+    );
+  });
+
+  if (menu) menu.classList.add('hidden');
+
+  if (tab === 'matches') {
+    main?.classList.remove('hidden');
+    betSlip?.classList.add('hidden');
+    if (menu) menu.classList.add('hidden');
+  }
+
+  if (tab === 'betslip') {
+    main?.classList.add('hidden');
+    betSlip?.classList.remove('hidden');
+    switchRightPanel('SLIP');
+  }
+
+  if (tab === 'history') {
+    main?.classList.add('hidden');
+    betSlip?.classList.remove('hidden');
+    switchRightPanel('HISTORY');
+  }
+
+  if (tab === 'menu') {
+    main?.classList.add('hidden');
+    betSlip?.classList.add('hidden');
+    if (menu) menu.classList.remove('hidden');
+  }
+}
