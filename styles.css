@@ -611,3 +611,74 @@ html[data-theme="light"] button[class~="bg-amber-400"] {
   border-color: #D9A30E !important;
   color: #1F242D !important;
 }
+/* =========================================
+   BIRRWIN BET SLIP - LIGHT MODE
+========================================= */
+
+/* Bet selection cards */
+html[data-theme="light"] #slip-items .bg-\[\#18202e\] {
+  background: #FFFFFF !important;
+  border-color: #E2E6EC !important;
+}
+
+/* Match and selection text */
+html[data-theme="light"] #slip-items .text-white,
+html[data-theme="light"] #slip-items .text-slate-300 {
+  color: #1F242D !important;
+}
+
+/* Secondary text */
+html[data-theme="light"] #slip-items .text-slate-400,
+html[data-theme="light"] #slip-items .text-slate-500 {
+  color: #7A8291 !important;
+}
+
+/* Stake and payout section */
+html[data-theme="light"] #panel-betslip {
+  color: #1F242D !important;
+}
+
+html[data-theme="light"] #panel-betslip .bg-\[\#111827\] {
+  background: #FFFFFF !important;
+  border-color: #E2E6EC !important;
+}
+
+/* Stake input */
+html[data-theme="light"] #stake-input {
+  background: #F3F5F8 !important;
+  color: #1F242D !important;
+  border-color: #E2E6EC !important;
+}
+
+/* Quick stake buttons */
+html[data-theme="light"] #panel-betslip button[onclick^="setQuickStake"],
+html[data-theme="light"] #panel-betslip button[onclick="setMaxStake()"] {
+  background: #E9ECF1 !important;
+  color: #1F242D !important;
+  border-color: #E2E6EC !important;
+}
+
+/* Bet slip tabs */
+html[data-theme="light"] #tab-betslip,
+html[data-theme="light"] #tab-mybets {
+  color: #7A8291;
+  border-color: #E2E6EC;
+}
+
+/* Active tab */
+html[data-theme="light"] #tab-betslip.text-amber-400,
+html[data-theme="light"] #tab-mybets.text-amber-400 {
+  color: #D9A30E !important;
+  border-color: #F4BE1D !important;
+}
+
+/* Calculation labels */
+html[data-theme="light"] #panel-betslip .text-slate-400 {
+  color: #7A8291 !important;
+}
+
+/* Keep gold odds and action buttons */
+html[data-theme="light"] #panel-betslip .bg-amber-400 {
+  background: #F4BE1D !important;
+  color: #1F242D !important;
+}
