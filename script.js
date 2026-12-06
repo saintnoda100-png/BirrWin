@@ -917,3 +917,19 @@ function showToast(message) {
 // ==========================================
 // END OF BIRRWIN SCRIPT
 // ==========================================
+// =====================================
+// BIRRWIN THEME SWITCHER
+// =====================================
+
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('birrwin-theme', theme);
+}
+
+function loadTheme() {
+  const savedTheme = localStorage.getItem('birrwin-theme') || 'dark';
+  setTheme(savedTheme);
+}
+
+document.addEventListener('DOMContentLoaded', loadTheme);
+
