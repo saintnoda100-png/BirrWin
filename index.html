@@ -310,7 +310,31 @@
       </div>
     </aside>
 
-  </div>
+   </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav id="mobile-bottom-nav">
+    <button onclick="switchMobileTab('matches')" class="mobile-nav-btn active" data-tab="matches">
+      <span>⚽</span>
+      <small>Matches</small>
+    </button>
+
+    <button onclick="switchMobileTab('betslip')" class="mobile-nav-btn" data-tab="betslip">
+      <span>🎫</span>
+      <small>Bet Slip</small>
+    </button>
+
+    <button onclick="switchMobileTab('history')" class="mobile-nav-btn" data-tab="history">
+      <span>📜</span>
+      <small>History</small>
+    </button>
+
+    <button onclick="switchMobileTab('menu')" class="mobile-nav-btn" data-tab="menu">
+      <span>☰</span>
+      <small>Menu</small>
+    </button>
+  </nav>
+  <!-- END MOBILE BOTTOM NAVIGATION -->
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/50 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300 z-50">
